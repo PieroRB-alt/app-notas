@@ -18,8 +18,14 @@ instalar ningun programa.
 
 ## Instalacion
 ```bash
-git clone https://github.com/PieroRB-alt/app-notas.git
+git clone [https://github.com/PieroRB-alt/app-notas.git](https://github.com/PieroRB-alt/app-notas.git)
 cd app-notas
+```
+
+## Uso
+1. Abrir el archivo index.html en el navegador.
+2. Escribir una nota en el campo de texto.
+3. Hacer clic en **Agregar**.
 
 ## Estado de las funciones
 | Funcion | Estado | Prioridad |
@@ -72,7 +78,6 @@ graph TD
   D --> E[Limpiar el campo]
 ```
 
-```markdown
 ## Contribucion
 1. Haz un fork del repositorio.
 2. Crea una rama: `git checkout -b mejora/mi-cambio`
