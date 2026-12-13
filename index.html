@@ -1,17 +1,76 @@
-<!DOCTYPE html> 
-<html lang="es"> 
-<head> 
-  <meta charset="UTF-8"> 
-  <title>App Notas</title> 
-</head> 
-<body> 
-  <h1>Mis notas</h1> 
-  <input id="nota" placeholder="Escribe una nota"> 
-  <button onclick="agregar()">Agregar</button> 
-  <ul id="lista"></ul> 
-  <script> 
-    function agregar() {       const texto = document.getElementById("nota").value;       const item = document.createElement("li");       item.textContent = texto;       document.getElementById("lista").appendChild(item); 
-    } 
-  </script> 
-</body> 
-</html> 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Notas — Gestor accesible</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado">
+      <img src="img/banner-notas.png" alt="Escritorio ordenado con una libreta y lapicero para tomar apuntes">
+      <h1>Gestor de notas</h1>
+      <p class="ayuda">Organiza tus apuntes rápidos por categoría. Los campos con texto son obligatorios.</p>
+    </header>
+
+    <section class="tarjeta" aria-labelledby="titulo-nueva-nota">
+      <h2 id="titulo-nueva-nota">1. Nueva nota</h2>
+      <form id="form-nota" novalidate>
+        <div class="campo">
+          <label for="titulo-nota">Título de la nota</label>
+          <input id="titulo-nota" type="text" placeholder="Ej. Repasar SQL Joins" required>
+        </div>
+
+        <div class="campo">
+          <label for="categoria-nota">Categoría</label>
+          <select id="categoria-nota" required>
+            <option value="Estudios">Estudios</option>
+            <option value="Personal">Personal</option>
+            <option value="Trabajo">Trabajo</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="contenido-nota">Contenido</label>
+          <textarea id="contenido-nota" rows="3" placeholder="Escribe los puntos clave aquí..." required></textarea>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" id="btn-agregar" class="boton-principal" disabled>Agregar nota</button>
+          <button type="reset" id="btn-limpiar" class="boton-secundario">Limpiar campos</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="barra-estado">
+      <p id="mensaje-estado" class="mensaje" role="status"></p>
+      <button type="button" id="btn-deshacer" class="boton-deshacer" hidden>Deshacer eliminación</button>
+    </div>
+
+    <section class="tarjeta" aria-labelledby="titulo-lista-notas">
+      <div class="cabecera-lista">
+        <h2 id="titulo-lista-notas">2. Tus notas (<span id="contador-notas">0</span>)</h2>
+        <div class="filtro-grupo">
+          <label for="filtro-categoria">Filtrar por categoría</label>
+          <select id="filtro-categoria">
+            <option value="Todas">Todas</option>
+            <option value="Estudios">Estudios</option>
+            <option value="Personal">Personal</option>
+            <option value="Trabajo">Trabajo</option>
+          </select>
+        </div>
+      </div>
+
+      <ul id="lista-notas" class="lista-notas"></ul>
+      <p id="lista-vacia" class="vacio">Aún no tienes notas en esta vista. Crea tu primera nota arriba.</p>
+
+      <div class="acciones-lista">
+        <button type="button" id="btn-vaciar" class="boton-peligro" disabled>Vaciar todas las notas</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

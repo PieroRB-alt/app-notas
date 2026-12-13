@@ -1,0 +1,229 @@
+:root {
+  --color-primario: #0b5cad;
+  --color-primario-oscuro: #084685;
+  --color-texto: #1f2933;
+  --color-suave: #52606d;
+  --color-borde: #9aa5b1;
+  --color-fondo: #f4f6f8;
+  --color-superficie: #ffffff;
+  --color-error: #b42318;
+  --color-exito: #067647;
+  --color-foco: #f59e0b;
+  --espacio-1: 8px;
+  --espacio-2: 16px;
+  --espacio-3: 24px;
+  --espacio-4: 32px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: var(--espacio-2);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+.contenedor {
+  max-width: 680px;
+  margin: var(--espacio-3) auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+
+.encabezado img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+h1 {
+  font-size: 32px;
+  margin: var(--espacio-2) 0 var(--espacio-1);
+}
+
+h2 {
+  font-size: 20px;
+  margin: 0 0 var(--espacio-2);
+}
+
+.ayuda,
+.vacio {
+  color: var(--color-suave);
+  margin: 0;
+}
+
+.tarjeta {
+  background: var(--color-superficie);
+  padding: var(--espacio-4);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.campo {
+  margin-bottom: var(--espacio-2);
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: var(--espacio-1);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--color-texto);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.acciones {
+  display: flex;
+  gap: var(--espacio-3);
+  flex-wrap: wrap;
+  margin-top: var(--espacio-3);
+}
+
+button {
+  min-height: 44px;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.boton-principal {
+  flex: 1;
+  background-color: var(--color-primario);
+  color: #ffffff;
+  border: none;
+  font-weight: bold;
+}
+
+.boton-principal:hover:not(:disabled) {
+  background-color: var(--color-primario-oscuro);
+}
+
+.boton-principal:disabled,
+.boton-peligro:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.boton-secundario {
+  background: transparent;
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+}
+
+.boton-peligro {
+  background: transparent;
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+  font-weight: bold;
+}
+
+.boton-deshacer {
+  background: var(--color-texto);
+  color: #ffffff;
+  border: none;
+  font-weight: bold;
+}
+
+.barra-estado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  min-height: 44px;
+}
+
+.mensaje {
+  margin: 0;
+  font-weight: bold;
+}
+
+.mensaje.exito { color: var(--color-exito); }
+.mensaje.error { color: var(--color-error); }
+.mensaje.info { color: var(--color-primario); }
+
+.cabecera-lista {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--espacio-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--espacio-3);
+}
+
+.filtro-grupo {
+  min-width: 200px;
+}
+
+.lista-notas {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--espacio-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+.nota-item {
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: var(--espacio-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--espacio-2);
+}
+
+.nota-cuerpo h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.nota-cuerpo p {
+  margin: 0 0 var(--espacio-1);
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--color-primario);
+  background: #e6f0fa;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.acciones-lista {
+  display: flex;
+  justify-content: flex-end;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+}
